@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  joomla:
+    image: joomla
+    links:
+     - mysql:mysql
+    ports:
+     - "4444:80"
+    environment:
+     - JOOMLA_DB_HOST=mysql:3306
+     - JOOMLA_DB_PASSWORD=P@ssw0rd
+    volumes:
+     - /mnt/swarm/docker-swarm:/var/www/html
+
+  mysql:
+    image: mysql
+    environment:
+     - MYSQL_ROOT_PASSWORD=P@ssw0rd
+     - MYSQL_DATABASE=joomla
+    volumes:
+     - /mnt/swarm/joomla-sql:/var/lib
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:4.6.4-1
+    links:
+     - mysql
+    ports:
+     - "666:80"
+    environment:
+     - PMA_HOST=mysql
