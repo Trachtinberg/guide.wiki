@@ -1,0 +1,24 @@
+RAID 1
+fdisk /dev/sdb - gpt - write - yes - quit
+fdisk /dev/sdc - gpt - write - yes - quit
+yum install mdadm
+mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sdc1 /dev/sdb1
+mkfs.xfs /dev/md0
+mkdir /raid
+mount /dev/md0 /raid
+blkid /dev/md0
+/etc/fstab < UUID=9ed22f48-d833-498d-a9e2-a2fa7fc45d4d       /raid   xfs     defaults        0       0
+
+NFS Server.
+yum install nfs-utils
+systemctl stop firewalld
+systemctl disable firewalld
+mkdir /raid/share
+chmod -R 777 /raid/share
+echo /raid/share 192.168.250.0/24(rw,sync,no_root_squash,no_subtree_check) > /etc/exports
+exportfs -r - проверка конфига
+
+NFS Client.
+apt install nfs-common
+mount 192.168.250.252:/raid/share /mnt/k3s
+echo 192.168.250.252:/raid/share     /mnt/k3s        nfs     defaults        0       0 > /etc/fstab
