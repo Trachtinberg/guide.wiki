@@ -1,4 +1,4 @@
-curl -sfL https://get.k3s.io | sh - 
+*** ** * curl -sfL https://get.k3s.io | sh - 
 sudo k3s kubectl get node
 nano NodePort.yaml
 Traefic-Ingress
